@@ -12,4 +12,6 @@ pub enum ContractError {
     Unauthorized = 6,
     PolicyCallFailed = 7,
     CannotRemoveLastSigner = 8,
+    InvalidPublicKey = 9,
+    InvalidInput = 10,
 }

@@ -8,11 +8,11 @@
 // and the payload we want authorised travels inside `client_data_json` as the
 // base64url-encoded `challenge`. So verification is:
 //
-// 1. `client_data_json` must contain `"challenge":"<base64url(payload)>"`
-//    (binds the passkey signature to *this* Soroban authorisation).
-// 2. Recompute the signed message from `authenticator_data` and
-//    `client_data_json` and run `secp256r1_verify` against the P-256 public
-//    key registered for `credential_id`.
+// 1. `authenticator_data` is at least 37 bytes and has the User Present (UP) flag set.
+// 2. `client_data_json` is a WebAuthn assertion (`"type":"webauthn.get"`) containing
+//    `"challenge":"<base64url(payload)>"`.
+// 3. Recompute the signed message and run `secp256r1_verify` against the P-256
+//    public key registered for `credential_id`.
 
 use crate::errors::ContractError;
 use crate::signers::get_signers;
@@ -31,9 +31,8 @@ pub struct WebAuthnSignature {
     pub signature: BytesN<64>,
 }
 
-/// `"challenge":"` — the JSON key we search for inside client_data_json.
 const CHALLENGE_KEY: &[u8] = b"\"challenge\":\"";
-
+const WEBAUTHN_GET_TYPE: &[u8] = b"\"type\":\"webauthn.get\"";
 const BASE64URL: &[u8] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
 
 /// base64url (no padding) of a 32-byte hash is always 43 characters.
@@ -56,6 +55,31 @@ fn base64url_32(input: &[u8; 32]) -> [u8; 43] {
     out[41] = BASE64URL[((n >> 12) & 63) as usize];
     out[42] = BASE64URL[((n >> 6) & 63) as usize];
     out
+}
+
+fn contains_slice(haystack: &Bytes, needle: &[u8]) -> bool {
+    let h_len = haystack.len();
+    let n_len = needle.len() as u32;
+    if h_len < n_len {
+        return false;
+    }
+    let mut start: u32 = 0;
+    while start + n_len <= h_len {
+        let mut matched = true;
+        let mut k = 0u32;
+        while k < n_len {
+            if haystack.get_unchecked(start + k) != needle[k as usize] {
+                matched = false;
+                break;
+            }
+            k += 1;
+        }
+        if matched {
+            return true;
+        }
+        start += 1;
+    }
+    false
 }
 
 fn challenge_matches(client_data_json: &Bytes, expected: &[u8; 43]) -> bool {
@@ -103,11 +127,22 @@ pub fn verify_signature(
         .get(auth_sig.credential_id.clone())
         .ok_or(ContractError::SignerNotFound)?;
 
-    if public_key_bytes.len() != 65 {
+    if public_key_bytes.len() != 65 || public_key_bytes.get(0) != Some(0x04) {
+        return Err(ContractError::InvalidPublicKey);
+    }
+
+    // Authenticator data must be >= 37 bytes (32-byte rpIdHash + 1-byte flags + 4-byte signCount)
+    // and have the User Present (bit 0) flag set.
+    if auth_sig.authenticator_data.len() < 37
+        || (auth_sig.authenticator_data.get_unchecked(32) & 0x01) == 0
+    {
         return Err(ContractError::InvalidSignature);
     }
 
-    // 1. The passkey must have signed *this* payload.
+    // 1. Ensure client_data_json is a WebAuthn assertion and signed *this* payload.
+    if !contains_slice(&auth_sig.client_data_json, WEBAUTHN_GET_TYPE) {
+        return Err(ContractError::InvalidSignature);
+    }
     let expected = base64url_32(&signature_payload.to_array());
     if !challenge_matches(&auth_sig.client_data_json, &expected) {
         return Err(ContractError::InvalidSignature);

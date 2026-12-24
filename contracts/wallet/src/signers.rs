@@ -10,6 +10,13 @@ fn get_signers_map(env: &Env) -> Map<Bytes, Bytes> {
 }
 
 pub fn add_signer(env: &Env, credential_id: Bytes, public_key: Bytes) -> Result<(), ContractError> {
+    if credential_id.is_empty() {
+        return Err(ContractError::InvalidInput);
+    }
+    if public_key.len() != 65 || public_key.get(0) != Some(0x04) {
+        return Err(ContractError::InvalidPublicKey);
+    }
+
     extend_instance_ttl(env);
 
     let mut signers = get_signers_map(env);

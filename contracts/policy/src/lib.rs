@@ -22,7 +22,7 @@ pub struct PolicyContract;
 impl PolicyContract {
     pub fn init(env: Env, owner: Address) -> Result<(), ContractError> {
         if env.storage().instance().has(&DataKey::Owner) {
-            return Err(ContractError::Unauthorized);
+            return Err(ContractError::AlreadyInitialized);
         }
         env.storage().instance().set(&DataKey::Owner, &owner);
         Ok(())
@@ -37,6 +37,15 @@ impl PolicyContract {
     ) -> Result<(), ContractError> {
         wallet.require_auth();
         spend_limits::set_spend_limit(&env, wallet, token, amount, window_secs)
+    }
+
+    pub fn remove_spend_limit(
+        env: Env,
+        wallet: Address,
+        token: Address,
+    ) -> Result<(), ContractError> {
+        wallet.require_auth();
+        spend_limits::remove_spend_limit(&env, wallet, token)
     }
 
     pub fn check_spend(
@@ -59,40 +68,66 @@ impl PolicyContract {
 
     pub fn create_session_key(
         env: Env,
+        wallet: Address,
         session_id: Bytes,
         public_key: Bytes,
         scope: Vec<Address>,
         expiry: u64,
     ) -> Result<(), ContractError> {
-        let owner: Address = env.storage().instance().get(&DataKey::Owner).unwrap();
-        owner.require_auth();
-        session_keys::create_session_key(&env, session_id, public_key, scope, expiry)
+        wallet.require_auth();
+        session_keys::create_session_key(&env, wallet, session_id, public_key, scope, expiry)
     }
 
-    pub fn revoke_session_key(env: Env, session_id: Bytes) -> Result<(), ContractError> {
-        let owner: Address = env.storage().instance().get(&DataKey::Owner).unwrap();
-        owner.require_auth();
-        session_keys::revoke_session_key(&env, session_id)
+    pub fn revoke_session_key(
+        env: Env,
+        wallet: Address,
+        session_id: Bytes,
+    ) -> Result<(), ContractError> {
+        wallet.require_auth();
+        session_keys::revoke_session_key(&env, wallet, session_id)
     }
 
-    pub fn get_session(env: Env, session_id: Bytes) -> Result<storage::SessionKey, ContractError> {
-        session_keys::get_session(&env, session_id)
+    pub fn get_session(
+        env: Env,
+        wallet: Address,
+        session_id: Bytes,
+    ) -> Result<storage::SessionKey, ContractError> {
+        session_keys::get_session(&env, wallet, session_id)
     }
 
-    pub fn set_allow_list(env: Env, target: Address, allowed: bool) -> Result<(), ContractError> {
-        let owner: Address = env.storage().instance().get(&DataKey::Owner).unwrap();
-        owner.require_auth();
-        allow_lists::set_allow_list(&env, target, allowed)
+    pub fn set_allow_list(
+        env: Env,
+        wallet: Address,
+        target: Address,
+        allowed: bool,
+    ) -> Result<(), ContractError> {
+        wallet.require_auth();
+        allow_lists::set_allow_list(&env, wallet, target, allowed)
     }
 
-    pub fn set_allow_list_enabled(env: Env, enabled: bool) -> Result<(), ContractError> {
-        let owner: Address = env.storage().instance().get(&DataKey::Owner).unwrap();
-        owner.require_auth();
-        allow_lists::set_allow_list_enabled(&env, enabled)
+    pub fn set_allow_list_enabled(
+        env: Env,
+        wallet: Address,
+        enabled: bool,
+    ) -> Result<(), ContractError> {
+        wallet.require_auth();
+        allow_lists::set_allow_list_enabled(&env, wallet, enabled)
     }
 
-    pub fn check_allow_list(env: Env, target: Address) -> Result<(), ContractError> {
-        allow_lists::check_allow_list(&env, target)
+    pub fn is_allow_list_enabled(env: Env, wallet: Address) -> bool {
+        allow_lists::is_allow_list_enabled(&env, wallet)
+    }
+
+    pub fn is_allow_listed(env: Env, wallet: Address, target: Address) -> bool {
+        allow_lists::is_allow_listed(&env, wallet, target)
+    }
+
+    pub fn check_allow_list(
+        env: Env,
+        wallet: Address,
+        target: Address,
+    ) -> Result<(), ContractError> {
+        allow_lists::check_allow_list(&env, wallet, target)
     }
 
     pub fn add_guardian(env: Env, wallet: Address, guardian: Address) -> Result<(), ContractError> {
@@ -111,6 +146,10 @@ impl PolicyContract {
         guardians::is_guardian(&env, wallet, guardian)
     }
 
+    pub fn get_guardians(env: Env, wallet: Address) -> Vec<Address> {
+        guardians::get_guardians(&env, wallet)
+    }
+
     pub fn set_recovery_threshold(
         env: Env,
         wallet: Address,
@@ -119,12 +158,20 @@ impl PolicyContract {
         guardians::set_recovery_threshold(&env, wallet, threshold)
     }
 
+    pub fn get_recovery_threshold(env: Env, wallet: Address) -> u32 {
+        guardians::get_recovery_threshold(&env, wallet)
+    }
+
     pub fn set_recovery_timelock(
         env: Env,
         wallet: Address,
         delay_secs: u64,
     ) -> Result<(), ContractError> {
         guardians::set_recovery_timelock(&env, wallet, delay_secs)
+    }
+
+    pub fn get_recovery_timelock(env: Env, wallet: Address) -> u64 {
+        guardians::get_recovery_timelock(&env, wallet)
     }
 
     pub fn propose_recovery(

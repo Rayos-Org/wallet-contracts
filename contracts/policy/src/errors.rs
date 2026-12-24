@@ -18,4 +18,11 @@ pub enum ContractError {
     TimelockNotExpired = 12,
     NotEnoughApprovals = 13,
     ProposalNotActive = 14,
+    AlreadyInitialized = 15,
+    InvalidInput = 16,
+    GuardianAlreadyExists = 17,
+    TooManyGuardians = 18,
+    InvalidThreshold = 19,
+    InvalidTimelock = 20,
+    InvalidPublicKey = 21,
 }

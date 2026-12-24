@@ -22,21 +22,20 @@ echo "Installing Wallet WASM..."
 WALLET_HASH=$(stellar contract install --wasm $WALLET_WASM --source deployer --network testnet)
 echo "Wallet WASM Hash: $WALLET_HASH"
 
-echo "Deploying Factory Contract..."
-FACTORY_ADDRESS=$(stellar contract deploy --wasm $FACTORY_WASM --source deployer --network testnet)
-echo "Factory Address: $FACTORY_ADDRESS"
-
-echo "Initializing Factory..."
-stellar contract invoke --id $FACTORY_ADDRESS --source deployer --network testnet -- init --wasm_hash "$WALLET_HASH"
-
 echo "Deploying Policy Contract..."
 POLICY_ADDRESS=$(stellar contract deploy --wasm $POLICY_WASM --source deployer --network testnet)
 echo "Policy Address: $POLICY_ADDRESS"
 
-# We initialize the policy with the deployer as the owner for now.
 DEPLOYER_PUBKEY=$(stellar keys address deployer)
-echo "Initializing Policy with owner $DEPLOYER_PUBKEY..."
+echo "Initializing Policy with metadata anchor $DEPLOYER_PUBKEY..."
 stellar contract invoke --id $POLICY_ADDRESS --source deployer --network testnet -- init --owner "$DEPLOYER_PUBKEY"
+
+echo "Deploying Factory Contract..."
+FACTORY_ADDRESS=$(stellar contract deploy --wasm $FACTORY_WASM --source deployer --network testnet)
+echo "Factory Address: $FACTORY_ADDRESS"
+
+echo "Initializing Factory with Wallet WASM Hash and PolicyModule..."
+stellar contract invoke --id $FACTORY_ADDRESS --source deployer --network testnet -- init --wasm_hash "$WALLET_HASH" --policy "\"$POLICY_ADDRESS\""
 
 echo "======================================"
 echo "Deployment successful!"
@@ -45,8 +44,8 @@ echo "FACTORY_ADDRESS=$FACTORY_ADDRESS"
 echo "POLICY_ADDRESS=$POLICY_ADDRESS"
 echo "======================================"
 
-# Save to a local file so bindings can pick it up
 cat <<EOF > .testnet-addresses
 FACTORY_ADDRESS=$FACTORY_ADDRESS
 POLICY_ADDRESS=$POLICY_ADDRESS
+WALLET_HASH=$WALLET_HASH
 EOF

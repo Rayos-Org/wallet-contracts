@@ -198,14 +198,14 @@ wallet-contracts/
 
 ## 🌐 Deployed Contracts (Testnet)
 
-> Testnet contracts are deployed on Stellar Testnet. The factory currently deploys wallet WASM `69fc5b0d…` (full WebAuthn verification); the hash is also kept in `.wallet-wasm-hash`.
+> Testnet contracts are deployed on Stellar Testnet (v2.1). The factory deploys wallet WASM `025cbeb6…` and atomically binds every new wallet to the active `PolicyContract`; the hash is kept in `.wallet-wasm-hash`.
 
 | Contract | Testnet Address | Explorer |
 |---|---|---|
-| **Factory** | `CCCAMWJOF7IYTVCU7SR6HFTNH5XRMDMWPYN464NY5BCKUPMUM64RZ5CH` | [View on Stellar Expert](https://stellar.expert/explorer/testnet/contract/CCCAMWJOF7IYTVCU7SR6HFTNH5XRMDMWPYN464NY5BCKUPMUM64RZ5CH) |
-| **Policy** | `CCDM3O2SXX3E24MCWLRK5YBVQHJCA4OQKJFF6KWCK6FHZS65DGMT6DOY` | [View on Stellar Expert](https://stellar.expert/explorer/testnet/contract/CCDM3O2SXX3E24MCWLRK5YBVQHJCA4OQKJFF6KWCK6FHZS65DGMT6DOY) |
-| **Demo Wallet** | `CAIIUPVI5VO2BCXKPUIRZX4BW4YQ6G6FWPJEWVKIVRN4H3KWJTUV3VXM` | [View on Stellar Expert](https://stellar.expert/explorer/testnet/contract/CAIIUPVI5VO2BCXKPUIRZX4BW4YQ6G6FWPJEWVKIVRN4H3KWJTUV3VXM) |
-| **Wallet (WASM Hash)** | `69fc5b0d5ead9f943dc63cc2e6e8889b7c4ee1c5c1aa5192f89cf5b9fbb113aa` | [Factory re-init tx](https://stellar.expert/explorer/testnet/tx/3af0dee5cd24e299f0ebc25b924cf1db0ed4acf5284c0cdfd37055108f9512e0) |
+| **Factory** | `CCO7K4BCHDU2U2VBTHA3WWICUAWWO76SNJMFSVFT2GDRWOZ2RRIMATH7` | [View on Stellar Expert](https://stellar.expert/explorer/testnet/contract/CCO7K4BCHDU2U2VBTHA3WWICUAWWO76SNJMFSVFT2GDRWOZ2RRIMATH7) |
+| **Policy** | `CBF5XN5B6TZ4ZKWGOAZZMA3SZDE3BAY6Z35VZCMYG75XZ7DZ4XK36JYA` | [View on Stellar Expert](https://stellar.expert/explorer/testnet/contract/CBF5XN5B6TZ4ZKWGOAZZMA3SZDE3BAY6Z35VZCMYG75XZ7DZ4XK36JYA) |
+| **Verified Demo Wallet** | `CDD4KNFQAMRFUOOJUFRK43PYUBM7WAHBLWDRMYUV5T75PHYNCNPDRZCL` | [View on Stellar Expert](https://stellar.expert/explorer/testnet/contract/CDD4KNFQAMRFUOOJUFRK43PYUBM7WAHBLWDRMYUV5T75PHYNCNPDRZCL) |
+| **Wallet (WASM Hash)** | `025cbeb61a58a412866c2b526f298c7a77bcac2a80347878badc3aa14aed7d93` | [Factory init tx](https://stellar.expert/explorer/testnet/tx/637699ad457b9a2ce4de35c3a1a8353d548e1d844b6c1c88d0948224c4a2d53a) |
 
 > **Mainnet**: Not yet deployed. This project is currently in open testnet. See our [community process](#-community--roadmap).
 
@@ -269,8 +269,9 @@ cargo build
 ### Test
 
 ```bash
-# Run all unit tests + property-based fuzz tests
-cargo test
+# Build WASM first (used by factory cross-contract integration tests), then run all tests
+cargo wasm-build
+cargo test --workspace
 
 # Run tests for a specific contract
 cargo test -p policy

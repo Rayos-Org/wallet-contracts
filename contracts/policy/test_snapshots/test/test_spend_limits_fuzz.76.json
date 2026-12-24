@@ -23,10 +23,10 @@
                   "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M"
                 },
                 {
-                  "i128": "2128"
+                  "i128": "1351"
                 },
                 {
-                  "u64": "38440"
+                  "u64": "75151"
                 }
               ]
             }
@@ -75,7 +75,7 @@
                       "symbol": "amount"
                     },
                     "val": {
-                      "i128": "2128"
+                      "i128": "1351"
                     }
                   },
                   {
@@ -99,7 +99,7 @@
                       "symbol": "window_secs"
                     },
                     "val": {
-                      "u64": "38440"
+                      "u64": "75151"
                     }
                   }
                 ]

@@ -23,10 +23,10 @@
                   "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M"
                 },
                 {
-                  "i128": "8363"
+                  "i128": "9821"
                 },
                 {
-                  "u64": "40418"
+                  "u64": "17048"
                 }
               ]
             }
@@ -51,7 +51,7 @@
                   "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M"
                 },
                 {
-                  "i128": "2292"
+                  "i128": "33"
                 }
               ]
             }
@@ -76,7 +76,7 @@
                   "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M"
                 },
                 {
-                  "i128": "3141"
+                  "i128": "4808"
                 }
               ]
             }
@@ -124,7 +124,7 @@
                       "symbol": "amount"
                     },
                     "val": {
-                      "i128": "8363"
+                      "i128": "9821"
                     }
                   },
                   {
@@ -132,7 +132,7 @@
                       "symbol": "current_accumulated"
                     },
                     "val": {
-                      "i128": "5433"
+                      "i128": "4841"
                     }
                   },
                   {
@@ -148,7 +148,7 @@
                       "symbol": "window_secs"
                     },
                     "val": {
-                      "u64": "40418"
+                      "u64": "17048"
                     }
                   }
                 ]

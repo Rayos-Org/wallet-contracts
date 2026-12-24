@@ -6,7 +6,6 @@
   },
   "auth": [
     [],
-    [],
     [
       [
         "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFCT4",
@@ -23,10 +22,10 @@
                   "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M"
                 },
                 {
-                  "i128": "2606"
+                  "i128": "2301"
                 },
                 {
-                  "u64": "84534"
+                  "u64": "27927"
                 }
               ]
             }
@@ -75,7 +74,7 @@
                       "symbol": "amount"
                     },
                     "val": {
-                      "i128": "2606"
+                      "i128": "2301"
                     }
                   },
                   {
@@ -99,7 +98,7 @@
                       "symbol": "window_secs"
                     },
                     "val": {
-                      "u64": "84534"
+                      "u64": "27927"
                     }
                   }
                 ]
@@ -124,20 +123,7 @@
                   "executable": {
                     "wasm": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
                   },
-                  "storage": [
-                    {
-                      "key": {
-                        "vec": [
-                          {
-                            "symbol": "Owner"
-                          }
-                        ]
-                      },
-                      "val": {
-                        "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFCT4"
-                      }
-                    }
-                  ]
+                  "storage": null
                 }
               }
             }

@@ -6,7 +6,6 @@
   },
   "auth": [
     [],
-    [],
     [
       [
         "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFCT4",
@@ -23,10 +22,10 @@
                   "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M"
                 },
                 {
-                  "i128": "9438"
+                  "i128": "4923"
                 },
                 {
-                  "u64": "6294"
+                  "u64": "83536"
                 }
               ]
             }
@@ -51,7 +50,7 @@
                   "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M"
                 },
                 {
-                  "i128": "3048"
+                  "i128": "725"
                 }
               ]
             }
@@ -76,7 +75,7 @@
                   "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M"
                 },
                 {
-                  "i128": "2714"
+                  "i128": "2306"
                 }
               ]
             }
@@ -124,7 +123,7 @@
                       "symbol": "amount"
                     },
                     "val": {
-                      "i128": "9438"
+                      "i128": "4923"
                     }
                   },
                   {
@@ -132,7 +131,7 @@
                       "symbol": "current_accumulated"
                     },
                     "val": {
-                      "i128": "5762"
+                      "i128": "3031"
                     }
                   },
                   {
@@ -148,7 +147,7 @@
                       "symbol": "window_secs"
                     },
                     "val": {
-                      "u64": "6294"
+                      "u64": "83536"
                     }
                   }
                 ]
@@ -173,20 +172,7 @@
                   "executable": {
                     "wasm": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
                   },
-                  "storage": [
-                    {
-                      "key": {
-                        "vec": [
-                          {
-                            "symbol": "Owner"
-                          }
-                        ]
-                      },
-                      "val": {
-                        "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFCT4"
-                      }
-                    }
-                  ]
+                  "storage": null
                 }
               }
             }

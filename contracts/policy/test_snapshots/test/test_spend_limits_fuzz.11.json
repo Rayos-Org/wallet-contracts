@@ -6,7 +6,6 @@
   },
   "auth": [
     [],
-    [],
     [
       [
         "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFCT4",
@@ -23,10 +22,10 @@
                   "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M"
                 },
                 {
-                  "i128": "4059"
+                  "i128": "3813"
                 },
                 {
-                  "u64": "21997"
+                  "u64": "52214"
                 }
               ]
             }
@@ -51,7 +50,7 @@
                   "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M"
                 },
                 {
-                  "i128": "1186"
+                  "i128": "2705"
                 }
               ]
             }
@@ -100,7 +99,7 @@
                       "symbol": "amount"
                     },
                     "val": {
-                      "i128": "4059"
+                      "i128": "3813"
                     }
                   },
                   {
@@ -108,7 +107,7 @@
                       "symbol": "current_accumulated"
                     },
                     "val": {
-                      "i128": "1186"
+                      "i128": "2705"
                     }
                   },
                   {
@@ -124,7 +123,7 @@
                       "symbol": "window_secs"
                     },
                     "val": {
-                      "u64": "21997"
+                      "u64": "52214"
                     }
                   }
                 ]
@@ -149,20 +148,7 @@
                   "executable": {
                     "wasm": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
                   },
-                  "storage": [
-                    {
-                      "key": {
-                        "vec": [
-                          {
-                            "symbol": "Owner"
-                          }
-                        ]
-                      },
-                      "val": {
-                        "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFCT4"
-                      }
-                    }
-                  ]
+                  "storage": null
                 }
               }
             }

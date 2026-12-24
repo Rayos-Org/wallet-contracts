@@ -1,25 +1,43 @@
 #![cfg(test)]
 
+use crate::storage::ContractError;
 use crate::{FactoryContract, FactoryContractClient};
-use soroban_sdk::{BytesN, Env};
+use soroban_sdk::{testutils::Address as _, Address, Bytes, BytesN, Env};
 
 #[test]
-fn test_factory_deploy_and_predict() {
+fn test_factory_init_guards_and_predict() {
     let env = Env::default();
     env.mock_all_auths();
 
     let factory_id = env.register(FactoryContract, ());
     let factory_client = FactoryContractClient::new(&env, &factory_id);
 
-    // Using a dummy wasm hash for now as we don't have the compiled wasm here reliably
     let wasm_hash = BytesN::from_array(&env, &[1; 32]);
-    factory_client.init(&wasm_hash);
+    let policy_id = Address::generate(&env);
 
+    // Deploying before init must fail
     let salt = BytesN::from_array(&env, &[2; 32]);
-    let _predicted = factory_client.predict_address(&salt);
+    let cred = Bytes::from_slice(&env, b"cred1");
+    let mut pk_raw = [0xAA; 65];
+    pk_raw[0] = 0x04;
+    let pk = Bytes::from_slice(&env, &pk_raw);
 
-    // We can't fully run `deploy_wallet` with a dummy hash because Soroban will panic
-    // that the Wasm isn't registered. In a real test, we'd register the wasm using:
-    // let real_wasm_hash = env.deployer().upload_contract_wasm(mock_wallet::WASM);
-    // and then call deploy.
+    assert_eq!(
+        factory_client.try_deploy_wallet(&salt, &cred, &pk),
+        Err(Ok(ContractError::NotInitialized))
+    );
+
+    factory_client.init(&wasm_hash, &Some(policy_id.clone()));
+    assert_eq!(factory_client.get_policy(), Some(policy_id.clone()));
+    assert_eq!(factory_client.get_wasm_hash(), Some(wasm_hash.clone()));
+
+    // Second init call must fail (no hijack)
+    assert_eq!(
+        factory_client.try_init(&BytesN::from_array(&env, &[9; 32]), &None),
+        Err(Ok(ContractError::AlreadyInitialized))
+    );
+
+    let predicted1 = factory_client.predict_address(&salt);
+    let predicted2 = factory_client.predict_address(&salt);
+    assert_eq!(predicted1, predicted2);
 }

@@ -1,10 +1,15 @@
 {
   "generators": {
-    "address": 1,
+    "address": 2,
     "nonce": 0,
     "mux_id": 0
   },
   "auth": [
+    [],
+    [],
+    [],
+    [],
+    [],
     [],
     [],
     []
@@ -38,6 +43,18 @@
                       "key": {
                         "vec": [
                           {
+                            "symbol": "PolicyAddress"
+                          }
+                        ]
+                      },
+                      "val": {
+                        "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFCT4"
+                      }
+                    },
+                    {
+                      "key": {
+                        "vec": [
+                          {
                             "symbol": "Signers"
                           }
                         ]
@@ -46,10 +63,10 @@
                         "map": [
                           {
                             "key": {
-                              "bytes": "c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0"
+                              "bytes": "6d795f63726564656e7469616c"
                             },
                             "val": {
-                              "bytes": "045e0b88955478752f20b52c86f7cf76a6a2f65e350293b09b5bc48afe12ef6d8888fce0bddd9dac2d7a522ca845cb400a11b415028a1f83e36d97104bd3505e29"
+                              "bytes": "0405050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505"
                             }
                           }
                         ]

@@ -23,6 +23,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install Rust
         run: rustup show
+      - name: Build WASM for integration tests
+        run: cargo wasm-build
       - name: cargo test
         run: cargo test --workspace
 

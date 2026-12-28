@@ -14,6 +14,8 @@ jobs:
         run: rustup show
       - name: cargo fmt
         run: cargo fmt --all --check
+      - name: Build WASM for integration tests
+        run: cargo wasm-build
       - name: cargo clippy
         run: cargo clippy --all-targets -- -D warnings
 
@@ -38,7 +40,9 @@ jobs:
           crate: cargo-audit
           version: latest
       - name: cargo audit
-        run: cargo audit
+        # RUSTSEC-2026-0580 (heapless 0.8.0 treiber stack) is pinned transitively by
+        # stellar-strkey 0.0.16 / soroban-sdk 27 and is unused in single-threaded Soroban WASM.
+        run: cargo audit --ignore RUSTSEC-2026-0580
 
   wasm-size-check:
     runs-on: ubuntu-latest

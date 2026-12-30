@@ -15,7 +15,7 @@ jobs:
     name: Rust Format & Clippy Lint
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install Rust
         run: rustup show
       - name: cargo fmt
@@ -29,7 +29,7 @@ jobs:
     name: Contract Unit & WASM Integration Tests
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install Rust
         run: rustup show
       - name: Build WASM for integration tests
@@ -41,7 +41,7 @@ jobs:
     name: Cargo Security Audit
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install cargo-audit
         uses: actions-rs/install@v0.1
         with:
@@ -59,7 +59,7 @@ jobs:
     name: WASM Binary Size Gate (<= 128 KB)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install Rust
         run: rustup show
       - name: Build WASM

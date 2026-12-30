@@ -108,7 +108,7 @@ Client                      Factory               Wallet
   │                            │                    │
   │── deploy_wallet(salt,cred)►│                    │
   │                            │── deploys ────────►│
-  │                            │── init(cred,pubkey)►│
+  │                            │── init(cred,pk,pol)►│
   │◄────────────────────────── wallet_address ──────┤
 ```
 
@@ -179,8 +179,8 @@ wallet-contracts/
 │           ├── storage.rs      # All policy storage types & keys
 │           ├── errors.rs       # Typed error codes
 │           └── test.rs         # Unit & property-based fuzz tests
-├── tests/
-│   └── integration_test.rs     # Full multi-contract flow tests
+├── contracts/factory/tests/
+│   └── integration.rs          # Full multi-contract WASM flow tests
 ├── scripts/
 │   ├── deploy_testnet.sh       # One-shot testnet deployment
 │   └── generate_bindings.sh    # TypeScript binding generation

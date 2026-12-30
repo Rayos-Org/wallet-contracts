@@ -1,12 +1,18 @@
-name: CI
+name: "CI · Soroban Contracts (Lint, Test, WASM & Audit)"
 
 on:
   push:
     branches: [ main ]
   pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: contracts-ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   lint:
+    name: Rust Format & Clippy Lint
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -20,6 +26,7 @@ jobs:
         run: cargo clippy --all-targets -- -D warnings
 
   test:
+    name: Contract Unit & WASM Integration Tests
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -31,6 +38,7 @@ jobs:
         run: cargo test --workspace
 
   audit:
+    name: Cargo Security Audit
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -48,6 +56,7 @@ jobs:
         run: cargo audit --ignore RUSTSEC-2026-0580 --ignore RUSTSEC-2026-0387 --ignore RUSTSEC-2026-0620
 
   wasm-size-check:
+    name: WASM Binary Size Gate (<= 128 KB)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
